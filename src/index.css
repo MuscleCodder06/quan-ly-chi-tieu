@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-income: #10b981;
+  --color-expense: #ef4444;
+}
+
+/* Dark mode (default) */
+:root.dark {
+  --color-background: #0f1419;
+  --color-foreground: #f1f5f9;
+  --color-card: #1a2332;
+  --color-sidebar: #141c27;
+  --color-border: #2a3544;
+  --color-muted: #94a3b8;
+  --color-muted-bg: #1e293b;
+}
+
+/* Light mode */
+:root.light {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-border: #e2e8f0;
+  --color-muted: #64748b;
+  --color-muted-bg: #f1f5f9;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-sidebar: var(--color-sidebar);
+  --color-border: var(--color-border);
+  --color-muted: var(--color-muted);
+  --color-muted-bg: var(--color-muted-bg);
+  --color-income: #10b981;
+  --color-expense: #ef4444;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: var(--font-sans);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
